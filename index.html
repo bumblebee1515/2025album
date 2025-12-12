@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Us — 2025 Love Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07070b; --panel: rgba(255,255,255,0.06); --muted:#9da8bf; --text:#e7ecf5;
+      --accent1:#398df2; --accent2:#7b5cff; --glass: rgba(255,255,255,.04);
+      --radius:18px; --gap:18px; --maxw:1100px;
+    }
+
+    /* Base reset */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    .container{width:min(100% - 32px, var(--maxw)); margin:0 auto;padding:0 16px}
+
+    /* Header / Nav */
+    header.site-header{position:sticky;top:0;background:linear-gradient(180deg, rgba(13,15,21,0.9), rgba(13,15,21,0.75));backdrop-filter:blur(6px);z-index:50;border-bottom:1px solid rgba(255,255,255,.03)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.06);object-fit:cover}
+
+    nav.year-nav{display:flex;gap:12px;align-items:center}
+    nav.year-nav a{padding:8px 14px;border-radius:50px;font-weight:600;text-decoration:none;color:var(--text);background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 6px 20px rgba(123,92,255,.08);}
+
+    /* Hero / Gallery */
+    .hero{padding:36px 0}
+    .hero .card{background:var(--panel);backdrop-filter:blur(14px);border-radius:var(--radius);padding:22px;border:1px solid rgba(255,255,255,.04)}
+    h2{margin:0;font-family:Montserrat,system-ui;font-size:1.8rem}
+    p{color:var(--muted);margin:0}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:18px}
+    figure.photo{background:var(--glass);border-radius:12px;overflow:hidden;min-height:120px;display:flex;align-items:center;justify-content:center;position:relative}
+    figure.photo img{width:100%;height:100%;object-fit:cover;cursor:pointer;transition:.3s}
+    figure.photo img:hover{transform:scale(1.06)}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:#000000d4;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+    .lightbox img{max-width:95%;max-height:90%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+    .lightbox.show{display:flex}
+
+    footer{text-align:center;color:var(--muted); padding:26px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,.03)}
+    .heart{color:var(--accent1)}
+
+    /* ---------- AUTOBIOGRAPHY STYLES (dark-themed, responsive) ---------- */
+    /* Paste or replace this block into your existing CSS to style the autobiography section */
+    #auto .card {
+      margin-top:6px;
+      padding:22px;
+      border-radius:16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    #auto .card h3{
+      margin:0 0 10px 0;
+      font-family: Montserrat, sans-serif;
+      font-weight:700;
+      letter-spacing:0.2px;
+      font-size:1.25rem;
+      color:var(--text);
+    }
+
+    /* The paragraph container */
+    .autobio {
+      color:var(--text);
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem); /* responsive */
+      line-height: 1.65;
+      margin: 6px 0 0 0;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, rgba(123,92,255,0.03), rgba(255,61,127,0.02));
+      border-radius:12px;
+      border: 1px solid rgba(255,255,255,0.03);
+      text-align: left;
+      word-wrap: break-word;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+    }
+
+    /* Emphasis for dates and birthday line */
+    .autobio .date {
+      display:inline-block;
+      font-weight:700;
+      color: var(--accent2);
+    }
+    .autobio .birthday {
+      display:block;
+      margin-top:10px;
+      font-weight:800;
+      color:var(--accent1);
+      font-size: clamp(1rem, 2.4vw, 1.05rem);
+      letter-spacing:0.2px;
+    }
+
+    /* Soft decorative accent on the left (visual ribbon) */
+    .autobio::before{
+      content:'';
+      display:block;
+      position:relative;
+      width:6px;
+      height:100%;
+      margin-left:-14px;
+      margin-top:-12px;
+      float:left;
+      border-radius:8px;
+      background: linear-gradient(180deg, var(--accent1), var(--accent2));
+      box-shadow: 0 6px 18px rgba(123,92,255,0.12), 0 2px 8px rgba(255,61,127,0.06);
+      transform: translateX(-4px);
+    }
+
+    /* Mobile tweaks */
+    @media (max-width:600px){
+      .nav-wrap{padding:10px 0}
+      h2{font-size:1.35rem}
+      .autobio{font-size:0.98rem;padding:12px}
+      .autobio::before{width:5px;transform: translateX(-6px)}
+    }
+
+    /* Accessibility contrast tweak for very small screens */
+    @media (prefers-contrast: high){
+      .autobio{border-color: rgba(255,255,255,0.08)}
+    }
+    /* ---------- END AUTOBIOGRAPHY STYLES ---------- */
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <div class="brand">
+      <img class="logo" src="logo.jpg" alt="Logo">
+      <h3>Eternal Echo</h3>
+    </div>
+    <nav class="year-nav">
+      <a href="#home">Home</a>
+      <a href="#y2025">2025</a>
+      <a href="#auto">Autobiography</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home" class="hero">
+  <div class="container">
+    <div class="card">
+      <h2>Our Best Moments — 2025 Gallery</h2>
+      <p>Click a picture to view it big.</p>
+
+      <div class="gallery">
+       <figure class="photo"><img src="img1.JPG" alt="1"></figure>
+        <figure class="photo"><img src="img2.JPG" alt="2"></figure>
+        <figure class="photo"><img src="img3.JPG" alt="3"></figure>
+        <figure class="photo"><img src="img4.PNG" alt="4"></figure>
+        <figure class="photo"><img src="img5.JPG" alt="5"></figure>
+        <figure class="photo"><img src="img6.PNG" alt="6"></figure>
+        <figure class="photo"><img src="img7.PNG" alt="7"></figure>
+        <figure class="photo"><img src="img8.PNG" alt="8"></figure>
+        <figure class="photo"><img src="img9.JPG" alt="9"></figure>
+        <figure class="photo"><img src="img10.PNG" alt="10"></figure>
+        <figure class="photo"><img src="img11.JPG" alt="11"></figure>
+        <figure class="photo"><img src="img12.JPG" alt="12"></figure>
+        <figure class="photo"><img src="img13.JPG" alt="13"></figure>
+        <figure class="photo"><img src="img14.JPG" alt="14"></figure>
+        <figure class="photo"><img src="img15.JPG" alt="15"></figure>
+        <figure class="photo"><img src="img16.JPG" alt="16"></figure>
+        <figure class="photo"><img src="img17.JPG"alt="17"></figure>
+
+      </div>
+    </div>
+  </div>
+</main>
+<section id="y2025" class="section container">
+  <h3>About Our 2025</h3>
+  <p style="color:var(--muted)">What started on a simple train ride in my college days became the rediscovery of a schoolmate I never truly knew. After a month, we finally spoke, bonded through Instagram, and she proposed on February 21, 2023. Even obstacles deepened our closeness, and her beauty and presence remain the love my heart is forever committed to.…</p>
+
+  <div class="card" style="margin-top:20px">
+    <h4>2025 Soundtrack 🎵</h4>
+    <audio controls preload="metadata" id="track2022">
+      <source src="2025.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<!-- AUTOBIOGRAPHY SECTION (updated with your paragraph) -->
+<section id="auto" class="container" style="margin-top:30px">
+  <div class="card">
+    <h3>Autobiography</h3>
+
+    <p class="autobio">
+     My love story began unexpectedly during my early college days, inside a train where I first saw her—quiet, calm, and unaware that someone had started noticing her without even understanding why. Neither of us knew that we had once been schoolmates, living separate lives without crossing paths in a meaningful way. Life brought us together again, this time with a purpose. After nearly a month of silent train rides, exchanged glances, and unspoken feelings, I finally got the chance to speak with her. That simple moment became the starting point of something that slowly began shaping our lives. Instagram strengthened our connection as our conversations deepened day by day. Everything changed on February 21, 2023, when she unexpectedly proposed to me—a moment that transformed everything I felt about love and destiny. Our relationship only grew stronger from there. Even when a major problem entered our lives, instead of breaking us, it reinforced our bond and taught us the importance of being there for one another. Through everything, her beauty—inside and out—became one of the things I admired the most. Her smile, her warmth, and her presence made my life brighter. She is the only girl in my life, the only one I will ever choose. And as I write this on December 15, 2025, I feel grateful for every step of our journey. Today, I wish her the happiest 21st birthday, and I promise that no matter what the future brings, I will be yours forever..</span>
+    </p>
+
+  </div>
+</section>
+
+<footer>
+  Made for BumbleBee<span class="heart">❤</span> Only for us
+</footer>
+
+<div id="lightbox" class="lightbox"><img id="lbImg"></div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let timer;
+
+  document.querySelectorAll('.gallery img').forEach(img=>{
+    img.addEventListener('click',()=>{
+      lbImg.src = img.src;
+      lightbox.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(closeBox,5000);
+    });
+  });
+
+  function closeBox(){
+    lightbox.classList.remove('show');
+    lbImg.src = '';
+    clearTimeout(timer);
+  }
+
+  lightbox.addEventListener('click', closeBox);
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape')closeBox(); });
+</script>
+</body>
+</html>
